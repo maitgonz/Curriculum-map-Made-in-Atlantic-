@@ -1,0 +1,228 @@
+[
+  {
+    "acronym": "RE:ANIMA",
+    "programName": "European Master in Animation",
+    "color": "#D97706",
+    "url": "https://www.reanima.eu/",
+    "universities": [
+      { "name": "Universidade Lusófona", "country": "Portugal", "role": "Coordinator", "atlantic": true },
+      { "name": "Dún Laoghaire Institute of Art, Design and Technology", "country": "Ireland", "role": "Partner", "atlantic": true },
+      { "name": "LUCA School of Arts", "country": "Belgium", "role": "Partner", "atlantic": false }
+    ]
+  },
+  {
+    "acronym": "MICROSCOM",
+    "programName": "Erasmus Mundus Joint Master Degree in Advanced Microscopy with Artificial Intelligence",
+    "color": "#7C3AED",
+    "url": "https://microscom.eu/",
+    "universities": [
+      { "name": "Universidad de Castilla-La Mancha", "country": "Spain", "role": "Coordinator", "atlantic": false },
+      { "name": "University College Dublin", "country": "Ireland", "role": "Partner", "atlantic": true },
+      { "name": "University of Glasgow", "country": "United Kingdom", "role": "Partner", "atlantic": false }
+    ]
+  },
+  {
+    "acronym": "EMILDAI",
+    "programName": "European Master in Law, Data and Artificial Intelligence",
+    "color": "#2563EB",
+    "url": "https://emildai.eu/",
+    "universities": [
+      { "name": "Dublin City University", "country": "Ireland", "role": "Coordinator", "atlantic": true },
+      { "name": "Avignon Université", "country": "France", "role": "Partner", "atlantic": false },
+      { "name": "Erasmus Universiteit Rotterdam", "country": "Netherlands", "role": "Partner", "atlantic": false },
+      { "name": "Fundação Getulio Vargas", "country": "Brazil", "role": "Partner", "atlantic": false },
+      { "name": "Universidad de León", "country": "Spain", "role": "Partner", "atlantic": false },
+      { "name": "Università di Pisa", "country": "Italy", "role": "Partner", "atlantic": false }
+    ]
+  },
+  {
+    "acronym": "FIPDes",
+    "programName": "Erasmus Mundus Joint Master in Food Innovation and Product Design",
+    "color": "#65A30D",
+    "url": "https://www.fipdes.eu/",
+    "universities": [
+      { "name": "AgroParisTech", "country": "France", "role": "Coordinator", "atlantic": false },
+      { "name": "Technological University Dublin", "country": "Ireland", "role": "Partner", "atlantic": true },
+      { "name": "Università degli Studi di Napoli Federico II", "country": "Italy", "role": "Partner", "atlantic": false },
+      { "name": "Lunds universitet", "country": "Sweden", "role": "Partner", "atlantic": false },
+      { "name": "Kwame Nkrumah University of Science and Technology", "country": "Ghana", "role": "Partner", "atlantic": false }
+    ]
+  },
+  {
+    "acronym": "REM Plus 2",
+    "programName": "Renewable Energy in the Marine Environment",
+    "color": "#FFA34D",
+    "url": "https://master-remplus2.eu/",
+    "universities": [
+      { "name": "EHU/UPV", "country": "Spain", "role": "Coordinator", "atlantic": true },
+      { "name": "École Centrale de Nantes", "country": "France", "role": "Partner", "atlantic": true },
+      { "name": "University College Cork", "country": "Ireland", "role": "Partner", "atlantic": true },
+      { "name": "Politecnico di Torino", "country": "Italy", "role": "Partner", "atlantic": false }
+    ]
+  },
+  {
+    "acronym": "MITRA",
+    "programName": "International Master in Transnational Migrations",
+    "color": "#DC2626",
+    "url": "https://www.master-mitra.eu/en/",
+    "universities": [
+      { "name": "Université de Lille", "country": "France", "role": "Coordinator", "atlantic": false },
+      { "name": "Universidad de Granada", "country": "Spain", "role": "Partner", "atlantic": true },
+      { "name": "University College Cork", "country": "Ireland", "role": "Partner", "atlantic": true },
+      { "name": "Université libre de Bruxelles", "country": "Belgium", "role": "Partner", "atlantic": false },
+      { "name": "Universidade Federal do Rio de Janeiro", "country": "Brazil", "role": "Partner", "atlantic": false },
+      { "name": "University of the Aegean", "country": "Greece", "role": "Partner", "atlantic": false },
+      { "name": "Károli Gáspár Református Egyetem", "country": "Hungary", "role": "Partner", "atlantic": false },
+      { "name": "University of Wrocław", "country": "Poland", "role": "Partner", "atlantic": false },
+      { "name": "Babeș-Bolyai University", "country": "Romania", "role": "Partner", "atlantic": false },
+      { "name": "Université Cheikh Anta Diop", "country": "Senegal", "role": "Partner", "atlantic": false },
+      { "name": "Galatasaray University", "country": "Türkiye", "role": "Partner", "atlantic": false }
+    ]
+  },
+  {
+    "acronym": "NOHA",
+    "programName": "Erasmus Mundus Joint Master in International Humanitarian Action",
+    "color": "#0891B2",
+    "url": "https://www.nohanet.org/masters",
+    "universities": [
+      { "name": "Universidad de Deusto", "country": "Spain", "role": "Coordinator", "atlantic": true },
+      { "name": "University College Dublin", "country": "Ireland", "role": "Partner", "atlantic": true },
+      { "name": "Aix-Marseille Université", "country": "France", "role": "Partner", "atlantic": false },
+      { "name": "Ruhr-Universität Bochum", "country": "Germany", "role": "Partner", "atlantic": false },
+      { "name": "University of Malta", "country": "Malta", "role": "Partner", "atlantic": false },
+      { "name": "Rijksuniversiteit Groningen", "country": "Netherlands", "role": "Partner", "atlantic": false },
+      { "name": "Uniwersytet Warszawski", "country": "Poland", "role": "Partner", "atlantic": false },
+      { "name": "Uppsala University", "country": "Sweden", "role": "Partner", "atlantic": false }
+    ]
+  },
+  {
+    "acronym": "TELME",
+    "programName": "Teaching, Designing, Managing, Foreign Language Learning for a Multicultural and Inclusive Environment",
+    "color": "#9333EA",
+    "url": "https://telme.hypotheses.org/",
+    "universities": [
+      { "name": "Université Rennes 2", "country": "France", "role": "Coordinator", "atlantic": true },
+      { "name": "University of Limerick", "country": "Ireland", "role": "Partner", "atlantic": true },
+      { "name": "Åbo Akademi", "country": "Finland", "role": "Partner", "atlantic": false },
+      { "name": "Universidad de Burgos", "country": "Spain", "role": "Partner", "atlantic": false },
+      { "name": "Uniwersytet im. Adama Mickiewicza w Poznaniu", "country": "Poland", "role": "Partner", "atlantic": false }
+    ]
+  },
+  {
+    "acronym": "Theatre SPACEs",
+    "programName": "Theatre in Social, Participatory Art, Community and Educational Contexts",
+    "color": "#EA580C",
+    "url": "https://www.theatre-spaces.eu/",
+    "universities": [
+      { "name": "Western Norway University of Applied Sciences", "country": "Norway", "role": "Coordinator", "atlantic": false },
+      { "name": "Trinity College Dublin", "country": "Ireland", "role": "Partner", "atlantic": true },
+      { "name": "Universitatea de Arte din Târgu Mureș", "country": "Romania", "role": "Partner", "atlantic": false }
+    ]
+  },
+  {
+    "acronym": "Neurasmus",
+    "programName": "Erasmus Mundus Joint Master Programme in Neuroscience",
+    "color": "#0D9488",
+    "url": "https://www.neurasmus.u-bordeaux.fr/",
+    "universities": [
+      { "name": "Université de Bordeaux", "country": "France", "role": "Coordinator", "atlantic": true },
+      { "name": "Universidade de Coimbra", "country": "Portugal", "role": "Partner", "atlantic": true },
+      { "name": "University of Galway", "country": "Ireland", "role": "Partner", "atlantic": true },
+      { "name": "Georg-August-Universität Göttingen", "country": "Germany", "role": "Partner", "atlantic": false },
+      { "name": "Humboldt-Universität zu Berlin", "country": "Germany", "role": "Partner", "atlantic": false },
+      { "name": "Université Laval", "country": "Canada", "role": "Partner", "atlantic": false }
+    ]
+  },
+  {
+    "acronym": "IMSISS",
+    "programName": "International Master in Security, Intelligence and Strategic Studies",
+    "color": "#4338CA",
+    "url": "https://www.securityintelligence-erasmusmundus.eu/",
+    "universities": [
+      { "name": "University of Glasgow", "country": "United Kingdom", "role": "Coordinator", "atlantic": false },
+      { "name": "Dublin City University", "country": "Ireland", "role": "Partner", "atlantic": true },
+      { "name": "Università degli Studi di Trento", "country": "Italy", "role": "Partner", "atlantic": false },
+      { "name": "Univerzita Karlova", "country": "Czechia", "role": "Partner", "atlantic": false },
+      { "name": "Univerzitet u Beogradu", "country": "Serbia", "role": "Partner", "atlantic": false }
+    ]
+  },
+  {
+    "acronym": "ReSound",
+    "programName": "Joint Master of Arts in Sound Design for Media Arts",
+    "color": "#16A34A",
+    "url": "https://resound-ma.eu/",
+    "universities": [
+      { "name": "Dún Laoghaire Institute of Art, Design and Technology", "country": "Ireland", "role": "Coordinator", "atlantic": true },
+      { "name": "Universidade Lusófona", "country": "Portugal", "role": "Partner", "atlantic": true },
+      { "name": "Lietuvos muzikos ir teatro akademija", "country": "Lithuania", "role": "Partner", "atlantic": false }
+    ]
+  },
+  {
+    "acronym": "Europubhealth+",
+    "programName": "European Master in Public Health",
+    "color": "#0284C7",
+    "url": "https://www.europubhealth.org/",
+    "universities": [
+      { "name": "École des hautes études en santé publique", "country": "France", "role": "Coordinator", "atlantic": true },
+      { "name": "Universidad de Granada", "country": "Spain", "role": "Partner", "atlantic": true },
+      { "name": "Université de Bordeaux", "country": "France", "role": "Partner", "atlantic": true },
+      { "name": "University College Dublin", "country": "Ireland", "role": "Partner", "atlantic": true },
+      { "name": "University of Sheffield", "country": "United Kingdom", "role": "Partner", "atlantic": false },
+      { "name": "Université de Liège", "country": "Belgium", "role": "Partner", "atlantic": false },
+      { "name": "Universiteit Maastricht", "country": "Netherlands", "role": "Partner", "atlantic": false },
+      { "name": "Uniwersytet Jagielloński", "country": "Poland", "role": "Partner", "atlantic": false }
+    ]
+  },
+  {
+    "acronym": "EMLDS",
+    "programName": "European Master in Linguistic Data Science",
+    "color": "#A16207",
+    "url": "https://emlds.fcsh.unl.pt/",
+    "universities": [
+      { "name": "Universidade Nova de Lisboa", "country": "Portugal", "role": "Coordinator", "atlantic": true },
+      { "name": "University of Galway", "country": "Ireland", "role": "Partner", "atlantic": true },
+      { "name": "Universidad de Zaragoza", "country": "Spain", "role": "Partner", "atlantic": false },
+      { "name": "Università Cattolica del Sacro Cuore", "country": "Italy", "role": "Partner", "atlantic": false }
+    ]
+  },
+  {
+    "acronym": "FilmMemory",
+    "programName": "Joint Master of Arts in European Film Heritage, History and Cultures",
+    "color": "#DB2777",
+    "url": "https://filmmemory.eu/",
+    "universities": [
+      { "name": "LUCA School of Arts", "country": "Belgium", "role": "Coordinator", "atlantic": false },
+      { "name": "Dún Laoghaire Institute of Art, Design and Technology", "country": "Ireland", "role": "Partner", "atlantic": true },
+      { "name": "Universidade Lusófona", "country": "Portugal", "role": "Partner", "atlantic": true },
+      { "name": "Tallinna Ülikool", "country": "Estonia", "role": "Partner", "atlantic": false }
+    ]
+  },
+  {
+    "acronym": "RePIC",
+    "programName": "Erasmus Mundus Joint Master Redesigning the Post-Industrial City",
+    "color": "#BE123C",
+    "url": "https://www.unic.eu/en/repic#all",
+    "universities": [
+      { "name": "Ruhr-Universität Bochum", "country": "Germany", "role": "Coordinator", "atlantic": false },
+      { "name": "Universidad de Deusto", "country": "Spain", "role": "Partner", "atlantic": true },
+      { "name": "University College Cork", "country": "Ireland", "role": "Partner", "atlantic": true },
+      { "name": "Erasmus Universiteit Rotterdam", "country": "Netherlands", "role": "Partner", "atlantic": false },
+      { "name": "Koç University", "country": "Türkiye", "role": "Partner", "atlantic": false },
+      { "name": "Oulun yliopisto", "country": "Finland", "role": "Partner", "atlantic": false },
+      { "name": "Sveučilište u Zagrebu", "country": "Croatia", "role": "Partner", "atlantic": false },
+      { "name": "Université de Liège", "country": "Belgium", "role": "Partner", "atlantic": false }
+    ]
+  },
+  {
+    "acronym": "Global-MINDS",
+    "programName": "European Master in the Psychology of Global Mobility, Inclusion and Diversity in Society",
+    "color": "#4D7C0F",
+    "url": "https://global-minds.eu/",
+    "universities": [
+      { "name": "University of Limerick", "country": "Ireland", "role": "Coordinator", "atlantic": true },
+      { "name": "ISCTE - Instituto Universitário de Lisboa", "country": "Portugal", "role": "Partner", "atlantic": true },
+      { "name": "Uniwersytet SWPS", "country": "Poland", "role": "Partner", "atlantic": false },
+      { "name": "Universitetet i Oslo", "country": "Norway", "role": "Partner", "atlantic": false }
+    ]
+  }
+]
