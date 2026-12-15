@@ -41,11 +41,43 @@ fetch('data/regiones_nuts2.geojson')
 // References to dropdowns
 const alianzaSelect = document.getElementById('alianzaSelect');
 const programaSelect = document.getElementById('programaSelect');
+const erasmusMundusSelect = document.getElementById('erasmusMundusSelect');
 const regionSelect = document.getElementById('regionSelect');
 const paisSelect = document.getElementById('paisSelect');
 const coveSectorSelect = document.getElementById('coveSectorSelect');
 const coveRegionSelect = document.getElementById('coveRegionSelect');
 const coveCountrySelect = document.getElementById('coveCountrySelect');
+
+// Reset filters buttons
+const resetUniversityFilters =
+  document.getElementById('resetUniversityFilters');
+
+const resetCoveFilters =
+  document.getElementById('resetCoveFilters');
+
+resetUniversityFilters.addEventListener('click', function () {
+
+  alianzaSelect.value = "todas";
+  programaSelect.value = "todos";
+  erasmusMundusSelect.value = "todos";
+  regionSelect.value = "todas";
+  paisSelect.value = "todos";
+
+  closeSidePanel();
+  aplicarFiltro();
+
+});
+
+resetCoveFilters.addEventListener('click', function () {
+
+  coveSectorSelect.value = "todos";
+  coveRegionSelect.value = "todas";
+  coveCountrySelect.value = "todos";
+
+  closeSidePanel();
+  aplicarFiltroCoves();
+
+});
 
 // References to mode selector
 const universitiesMode = document.getElementById('universitiesMode');
@@ -82,8 +114,8 @@ covesMode.addEventListener('click', function () {
     map.removeLayer(item.marker);
   });
 
-  // Ocultar líneas de programas
-  lineasProgramas.forEach(item => {
+  // Ocultar líneas de programas EDL y Erasmus Mundus
+  [...lineasProgramas, ...lineasErasmusMundus].forEach(item => {
     map.removeLayer(item.visible);
     map.removeLayer(item.hover);
   });
@@ -152,6 +184,11 @@ let universidadesPorNombre = {};
 let lineasProgramas = [];
 let marcadoresCoves = [];
 
+// Erasmus Mundus
+let programasErasmusMundus = [];
+let erasmusPorUniversidad = {};
+let lineasErasmusMundus = [];
+
 function openSidePanel(data) {
   const panel = document.getElementById("side-panel");
   const content = document.getElementById("panel-content");
@@ -194,7 +231,7 @@ function openSidePanel(data) {
       data.programmes && data.programmes.length > 0
         ? `
           <div class="panel-section">
-            <h4>Atlantic joint programmes</h4>
+            <h4>EDL Masters & Postgraduates</h4>
             ${data.programmes
               .map(programme => {
                 const universitiesList =
@@ -252,8 +289,111 @@ function openSidePanel(data) {
         `
         : `
           <div class="panel-section">
-            <h4>Atlantic joint programmes</h4>
+            <h4>EDL Masters & Postgraduates</h4>
             <p>No joint programmes with Atlantic partners identified</p>
+          </div>
+        `;
+
+    const erasmusMundusSection =
+      data.erasmusMundus && data.erasmusMundus.length > 0
+        ? `
+          <div class="panel-section">
+            <h4>Erasmus Mundus Masters</h4>
+
+            ${data.erasmusMundus.map(programme => {
+
+              const coordinators = programme.universities
+                .filter(uni => uni.role === "Coordinator");
+
+              const atlanticPartners = programme.universities
+                .filter(uni =>
+                  uni.atlantic === true &&
+                  uni.role !== "Coordinator"
+                );
+
+              const internationalPartners = programme.universities
+                .filter(uni =>
+                  uni.atlantic === false &&
+                  uni.role !== "Coordinator"
+                );
+
+              const countries = [...new Set(
+                programme.universities.map(uni => uni.country)
+              )].sort();
+
+              const universityList = universities =>
+                universities.length > 0
+                  ? `<ul style="font-size: 13px; line-height: 1.5;">
+                      ${universities.map(uni =>
+                        `<li>${uni.name} (${uni.country})</li>`
+                      ).join("")}
+                    </ul>`
+                  : `<p style="font-size: 13px;">None</p>`;
+
+              return `
+                <div style="
+                  margin: 12px 0 14px 0;
+                  padding: 12px 14px;
+                  background: ${programme.color}1A;
+                  border-left: 4px solid ${programme.color};
+                  border-radius: 10px;
+                ">
+
+                  <p style="margin: 0 0 6px 0; font-weight: 700;">
+                    ${programme.acronym}
+                  </p>
+
+                  <p style="margin: 0 0 12px 0; font-size: 14px;">
+                    ${programme.programName}
+                  </p>
+
+                  <p style="font-size: 13px;">
+                    <strong>Role:</strong> ${programme.role}
+                  </p>
+
+                  <p style="font-size: 13px;">
+                    <strong>Coordinating institution:</strong>
+                  </p>
+                  ${universityList(coordinators)}
+
+                  <p style="font-size: 13px;">
+                    <strong>Atlantic partners:</strong>
+                  </p>
+                  ${universityList(atlanticPartners)}
+
+                  <p style="font-size: 13px;">
+                    <strong>Other international partners:</strong>
+                  </p>
+                  ${universityList(internationalPartners)}
+
+                  <p style="font-size: 13px;">
+                    <strong>Participating countries:</strong>
+                    ${countries.join(", ")}
+                  </p>
+
+                  ${programme.url
+                    ? `<p style="margin: 10px 0 0 0; font-size: 13px; font-style: italic;">
+                        <a href="${programme.url}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           style="color: ${programme.color};">
+                          Programme website
+                        </a>
+                      </p>`
+                    : ""
+                  }
+
+                </div>
+              `;
+
+            }).join("")}
+
+          </div>
+        `
+        : `
+          <div class="panel-section">
+            <h4>Erasmus Mundus Masters</h4>
+            <p>No Erasmus Mundus programmes identified</p>
           </div>
         `;
 
@@ -264,6 +404,90 @@ function openSidePanel(data) {
 
       ${allianceSection}
       ${programmesSection}
+      ${erasmusMundusSection}
+    `;
+
+    return;
+  }
+
+    // Panel lateral de programas Erasmus Mundus
+  if (data.type === "erasmusMundus") {
+
+    const coordinators = data.universities.filter(uni =>
+      uni.role === "Coordinator"
+    );
+
+    const atlanticPartners = data.universities.filter(uni =>
+      uni.atlantic === true &&
+      uni.role !== "Coordinator"
+    );
+
+    const internationalPartners = data.universities.filter(uni =>
+      uni.atlantic === false &&
+      uni.role !== "Coordinator"
+    );
+
+    const countries = [...new Set(
+      data.universities.map(uni => uni.country)
+    )].sort();
+
+    const universityList = universities =>
+      universities.length > 0
+        ? `<ul style="font-size: 13px; line-height: 1.5;">
+            ${universities.map(uni =>
+              `<li>${uni.name} (${uni.country})</li>`
+            ).join("")}
+          </ul>`
+        : `<p style="font-size: 13px;">None</p>`;
+
+    content.innerHTML = `
+
+      <h2 style="color: ${data.color || '#475569'};">
+        ${data.acronym || ""}
+      </h2>
+
+      <p style="font-size: 16px; font-weight: 600;">
+        ${data.programName}
+      </p>
+
+      <p class="panel-subtitle">
+        Erasmus Mundus Joint Master
+      </p>
+
+      <div class="panel-section">
+        <h4>Coordinating institution</h4>
+        ${universityList(coordinators)}
+      </div>
+
+      <div class="panel-section">
+        <h4>Atlantic partners</h4>
+        ${universityList(atlanticPartners)}
+      </div>
+
+      <div class="panel-section">
+        <h4>Other international partners</h4>
+        ${universityList(internationalPartners)}
+      </div>
+
+      <div class="panel-section">
+        <h4>Participating countries</h4>
+        <p style="font-size: 13px; line-height: 1.5;">
+          ${countries.join(", ")}
+        </p>
+      </div>
+
+      ${data.url
+        ? `<div class="panel-section">
+            <a href="${data.url}"
+               target="_blank"
+               rel="noopener noreferrer"
+               style="color: ${data.color || '#475569'}; font-style: italic;">
+              Programme website
+            </a>
+          </div>`
+        : ""
+      }
+
     `;
 
     return;
@@ -365,11 +589,10 @@ function obtenerColorAlianza(nombreAlianza) {
 }
 
 // Function to apply filters
-// Function to apply filters
-// Function to apply filters
 function aplicarFiltro() {
   const alianzaSeleccionada = alianzaSelect.value;
   const programaSeleccionado = programaSelect.value;
+  const erasmusSeleccionado = erasmusMundusSelect.value;
   const regionSeleccionada = regionSelect.value;
   const paisSeleccionado = paisSelect.value;
 
@@ -378,6 +601,10 @@ function aplicarFiltro() {
   marcadoresUniversidades.forEach(item => {
     const coincideAlianza =
       alianzaSeleccionada === "todas" ||
+      (
+        alianzaSeleccionada === "all-alliances" &&
+        item.alianza !== "Without European Alliance"
+      ) ||
       item.alianza === alianzaSeleccionada;
 
     const coincidePais =
@@ -390,9 +617,26 @@ function aplicarFiltro() {
 
     const coincidePrograma =
       programaSeleccionado === "todos" ||
-      (item.programmes && item.programmes.some(p => p.name === programaSeleccionado));
+      (
+        programaSeleccionado === "all-edl" &&
+        item.programmes.length > 0
+      ) ||
+      item.programmes.some(p => p.name === programaSeleccionado);
 
-    const mostrar = coincideAlianza && coincidePais && coincideRegion && coincidePrograma;
+    const coincideErasmusMundus =
+      erasmusSeleccionado === "todos" ||
+      (
+        erasmusSeleccionado === "all-erasmus" &&
+        item.erasmusMundus.length > 0
+      ) ||
+      item.erasmusMundus.some(p => p.acronym === erasmusSeleccionado);
+
+    const mostrar =
+      coincideAlianza &&
+      coincidePais &&
+      coincideRegion &&
+      coincidePrograma &&
+      coincideErasmusMundus;
 
    if (mostrar) {
         item.marker.addTo(map);
@@ -406,6 +650,7 @@ function aplicarFiltro() {
   lineasProgramas.forEach(item => {
     const coincideProgramaLinea =
       programaSeleccionado === "todos" ||
+      programaSeleccionado === "all-edl" ||
       item.programmeName === programaSeleccionado;
 
     console.log("Selected programme:", programaSeleccionado);
@@ -414,12 +659,46 @@ function aplicarFiltro() {
     const ocultarLineasSinAlianza = alianzaSeleccionada === "Without European Alliance";
 
     const mostrarLinea =
+      erasmusSeleccionado === "todos" &&
       !ocultarLineasSinAlianza &&
       (universidadesVisibles.has(item.universityA) ||
       universidadesVisibles.has(item.universityB)) &&
       coincideProgramaLinea;
 
     if (mostrarLinea) {
+      item.visible.addTo(map);
+      item.hover.addTo(map);
+    } else {
+      map.removeLayer(item.visible);
+      map.removeLayer(item.hover);
+    }
+  });
+
+  // Filtrar conexiones Erasmus Mundus
+  lineasErasmusMundus.forEach(item => {
+
+    const coincideErasmus =
+      erasmusSeleccionado === "todos" ||
+      erasmusSeleccionado === "all-erasmus" ||
+      item.acronym === erasmusSeleccionado;
+
+    const coincideEDL =
+      programaSeleccionado === "todos" ||
+      (
+        programaSeleccionado === "all-edl" &&
+        marcadoresUniversidades.some(uni =>
+          uni.programmes.some(p => p.name === item.programmeName)
+        )
+      ) ||
+      item.programmeName === programaSeleccionado;
+
+    const mostrarLineaErasmus =
+      coincideErasmus &&
+      coincideEDL &&
+      universidadesVisibles.has(item.universityA) &&
+      universidadesVisibles.has(item.universityB);
+
+    if (mostrarLineaErasmus) {
       item.visible.addTo(map);
       item.hover.addTo(map);
     } else {
@@ -452,9 +731,93 @@ function aplicarFiltroCoves() {
   });
 }
 
-function dibujarLineasProgramas(programas) {
+// Generar curvas para conexiones superpuestas
+function generarCurva(coordsA, coordsB, desplazamiento) {
+
+  const puntos = [];
+  const segmentos = 40;
+
+  const latA = coordsA.lat;
+  const lngA = coordsA.lng;
+  const latB = coordsB.lat;
+  const lngB = coordsB.lng;
+
+  const diferenciaLat = latB - latA;
+  const diferenciaLng = lngB - lngA;
+
+  for (let i = 0; i <= segmentos; i++) {
+
+    const t = i / segmentos;
+    const curva = Math.sin(Math.PI * t) * desplazamiento;
+
+    const lat =
+      latA + diferenciaLat * t +
+      diferenciaLng * curva;
+
+    const lng =
+      lngA + diferenciaLng * t -
+      diferenciaLat * curva;
+
+    puntos.push([lat, lng]);
+  }
+
+  return puntos;
+}
+
+// Separar conexiones entre las mismas universidades
+function separarLineasSuperpuestas() {
+
+  const conexiones = new Map();
+
+  [...lineasProgramas, ...lineasErasmusMundus].forEach(item => {
+
+    const clave = [
+      item.universityA,
+      item.universityB
+    ].sort().join("|||");
+
+    if (!conexiones.has(clave)) {
+      conexiones.set(clave, []);
+    }
+
+    conexiones.get(clave).push(item);
+  });
+
+  conexiones.forEach(grupo => {
+
+    const nombres = [
+      grupo[0].universityA,
+      grupo[0].universityB
+    ].sort();
+
+    const coordsA = universidadesPorNombre[nombres[0]];
+    const coordsB = universidadesPorNombre[nombres[1]];
+
+    if (!coordsA || !coordsB) return;
+
+    grupo.forEach((item, index) => {
+
+      const desplazamiento =
+        (index - (grupo.length - 1) / 2) * 0.12;
+
+      const puntos = generarCurva(
+        coordsA,
+        coordsB,
+        desplazamiento
+      );
+
+      item.visible.setLatLngs(puntos);
+      item.hover.setLatLngs(puntos);
+
+    });
+  });
+}
+
+function dibujarLineasProgramas(programas, esErasmus = false) {
   programas.forEach(programa => {
-    const universidades = programa.universities;
+    const universidades = esErasmus
+      ? programa.universities.filter(uni => uni.atlantic === true)
+      : programa.universities;
 
     for (let i = 0; i < universidades.length; i++) {
       for (let j = i + 1; j < universidades.length; j++) {
@@ -483,6 +846,13 @@ function dibujarLineasProgramas(programas) {
             });
 
         linea.on('click', function () {
+                    if (esErasmus) {
+            openSidePanel({
+              ...programa,
+              type: "erasmusMundus"
+            });
+            return;
+          }
           console.log("RAW PROGRAMA coordinators:", programa.coordinators);
           console.log("RAW PROGRAMA atlanticPartners:", programa.atlanticPartners);
           console.log("RAW PROGRAMA universities:", programa.universities);
@@ -517,6 +887,13 @@ function dibujarLineasProgramas(programas) {
         );
 
         lineaHover.on('click', function () {
+                    if (esErasmus) {
+            openSidePanel({
+              ...programa,
+              type: "erasmusMundus"
+            });
+            return;
+          }
           console.log("RAW PROGRAMA coordinators:", programa.coordinators);
           console.log("RAW PROGRAMA atlanticPartners:", programa.atlanticPartners);
           console.log("RAW PROGRAMA universities:", programa.universities);
@@ -536,18 +913,25 @@ function dibujarLineasProgramas(programas) {
           });
         });
 
-        const listadoUniversidades = programa.universities
+        const listadoUniversidades = universidades
             .map(uni => `${uni.name} — ${uni.role}`)
             .join('<br>');
 
         lineaHover.bindTooltip(`
-          <strong>${programa.programName}</strong><br><br>
+          <strong>${esErasmus ? programa.acronym + " – " : ""}${programa.programName}</strong><br><br>
           ${listadoUniversidades}
         `, {
           sticky: true
         });
 
             lineaHover.on('click', function () {
+                        if (esErasmus) {
+            openSidePanel({
+              ...programa,
+              type: "erasmusMundus"
+            });
+            return;
+          }
             openSidePanel({
               type: "programme",
               name: programa.programName,
@@ -565,28 +949,71 @@ function dibujarLineasProgramas(programas) {
 
         console.log("Programme line:", programa.programName);
 
-        lineasProgramas.push({
+        const listaLineas = esErasmus
+          ? lineasErasmusMundus
+          : lineasProgramas;
+
+        listaLineas.push({
           visible: linea,
           hover: lineaHover,
           universityA: uniA.name,
           universityB: uniB.name,
           programmeName: programa.programName,
+          acronym: programa.acronym || "",
           status: programa.status || "",
           programmeType: programa.programmeType || "",
           coordinators: programa.coordinators || [],
           atlanticPartners: programa.atlanticPartners || programa.universities || [],
           url: programa.url || "",
           color: programa.color || "#475569"
-      });
+        });
       }
     }
   });
 }
 
-// Cargar universidades
-fetch('data/universidades.json')
-  .then(response => response.json())
-  .then(universidades => {
+// Cargar universidades y Erasmus Mundus
+Promise.all([
+  fetch('data/universidades.json')
+    .then(response => response.json()),
+  fetch('data/erasmus_mundus.json')
+    .then(response => response.json())
+])
+  .then(([universidades, erasmusMundus]) => {
+
+    programasErasmusMundus = erasmusMundus;
+
+    // Vincular Erasmus Mundus con las universidades atlánticas
+    programasErasmusMundus.forEach(programa => {
+      programa.universities.forEach(uni => {
+
+        if (uni.atlantic === true) {
+
+          if (!erasmusPorUniversidad[uni.name]) {
+            erasmusPorUniversidad[uni.name] = [];
+          }
+
+          erasmusPorUniversidad[uni.name].push({
+            ...programa,
+            role: uni.role
+          });
+
+        }
+      });
+    });
+
+    // Rellenar desplegable Erasmus Mundus
+    [...programasErasmusMundus]
+      .sort((a, b) => a.acronym.localeCompare(b.acronym))
+      .forEach(programa => {
+        const option = document.createElement('option');
+
+        option.value = programa.acronym;
+        option.textContent = `● ${programa.acronym} – ${programa.programName}`;
+        option.style.color = programa.color;
+
+        erasmusMundusSelect.appendChild(option);
+      });
 
     const alianzasUnicas = new Set();
     const programasUnicos = new Set();
@@ -630,7 +1057,8 @@ fetch('data/universidades.json')
           allianceName: universidad.alianza && universidad.alianza.trim() !== "" ? universidad.alianza : null,
           allianceColor: obtenerColorAlianza(universidad.alianza),
           allianceUrl: universidad.alianza_url || null,
-          programmes: universidad.programmes || []
+          programmes: universidad.programmes || [],
+          erasmusMundus: erasmusPorUniversidad[universidad.nombre] || []
         });
       });
 
@@ -643,7 +1071,8 @@ fetch('data/universidades.json')
         alianza: alianza,
         pais: universidad.pais,
         region: universidad.nuts,
-        programmes: universidad.programmes || []
+        programmes: universidad.programmes || [],
+        erasmusMundus: erasmusPorUniversidad[universidad.nombre] || []
       });
 
       paisesUnicos.add(universidad.pais);
@@ -715,6 +1144,7 @@ fetch('data/universidades.json')
 
     if (alianzaSelect) alianzaSelect.addEventListener('change', aplicarFiltro);
     if (programaSelect) programaSelect.addEventListener('change', aplicarFiltro);
+    if (erasmusMundusSelect) erasmusMundusSelect.addEventListener('change', aplicarFiltro);
     if (paisSelect) paisSelect.addEventListener('change', aplicarFiltro);
     if (regionSelect) regionSelect.addEventListener('change', aplicarFiltro);
 
@@ -735,7 +1165,31 @@ fetch('data/universidades.json')
           programaSelect.appendChild(option);
         });
 
-        dibujarLineasProgramas(programas);
+        // Evitar duplicar conexiones de programas compartidos
+        const programasSinDuplicados = programas.filter(programa =>
+          !programasErasmusMundus.some(erasmus =>
+            erasmus.programName === programa.programName
+          )
+        );
+
+        dibujarLineasProgramas(programasSinDuplicados);
+        dibujarLineasProgramas(programasErasmusMundus, true);
+        
+        // Separar las conexiones superpuestas
+        separarLineasSuperpuestas();
+
+        if (universitiesMode.classList.contains('active')) {
+          aplicarFiltro();
+        } else {
+          marcadoresUniversidades.forEach(item => {
+            map.removeLayer(item.marker);
+          });
+
+          [...lineasProgramas, ...lineasErasmusMundus].forEach(item => {
+            map.removeLayer(item.visible);
+            map.removeLayer(item.hover);
+          });
+        }
       })
       .catch(error => {
         console.error('Error loading programas.json:', error);
