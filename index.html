@@ -194,6 +194,10 @@
     color: black;
   }
 
+    #erasmusMundusSelect {
+    color: black;
+  }
+
   #mode-selector {
   display: flex;
   gap: 8px;
@@ -216,12 +220,28 @@
   font-weight: 600;
 }
 
+.reset-button {
+  padding: 6px 12px;
+  border: 1px solid #cbd5e1;
+  background: white;
+  color: #475569;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.reset-button:hover {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
   </style>
 <body>
   <h1>
     EU Curricula and specialisations map “Made in Atlantic”<br>
     <span style="font-weight: normal; font-size: 16px; display: block;">
-      University: European Degree Label (EDL) and European Universities Alliances
+      University: European Universities Alliances, European Degree Label (EDL) and Masters Erasmus Mundus
     </span>
     <span style="font-weight: normal; font-size: 16px; display: block;">
       Vocational Training: CoVEs
@@ -234,33 +254,48 @@
     </div>
 
   <div id="controls" class="university-controls">
+
     <div class="filter-group">
       <label for="alianzaSelect">European Universities Alliance:</label>
       <select id="alianzaSelect">
-        <option value="todas">All</option>
+        <option value="todas">No restriction</option>
+        <option value="all-alliances">All alliances</option>
       </select>
     </div>
 
     <div class="filter-group">
-      <label for="programaSelect">EDL Masters &amp; Postgraduates*</label>
+      <label for="programaSelect">EDL Masters &amp; Postgraduates:</label>
       <select id="programaSelect">
-        <option value="todos">All</option>
+        <option value="todos">No restriction</option>
+        <option value="all-edl">All EDL programmes</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="erasmusMundusSelect">Erasmus Mundus Masters:</label>
+      <select id="erasmusMundusSelect">
+        <option value="todos">No restriction</option>
+        <option value="all-erasmus">All Erasmus Mundus programmes</option>
       </select>
     </div>
 
     <div class="filter-group">
       <label for="regionSelect">Region:</label>
       <select id="regionSelect">
-        <option value="todas">All</option>
+        <option value="todas">All regions</option>
       </select>
     </div>
 
     <div class="filter-group">
       <label for="paisSelect">Country:</label>
       <select id="paisSelect">
-        <option value="todos">All</option>
+        <option value="todos">All countries</option>
       </select>
     </div>
+
+        <button id="resetUniversityFilters" class="reset-button">
+      ↻ Reset filters
+    </button>
 
   </div>
 
@@ -285,6 +320,11 @@
       <option value="todos">All</option>
     </select>
   </div>
+
+    <button id="resetCoveFilters" class="reset-button">
+    ↻ Reset filters
+  </button>
+
   </div>
 
   <div id="map"></div>
