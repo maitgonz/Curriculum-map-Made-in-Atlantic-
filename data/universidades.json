@@ -719,7 +719,7 @@
     "alianza_url": "https://ingenium-university.eu/"
   },
   {
-    "nombre": "ISCTE – Instituto Universitário de Lisboa",
+    "nombre": "ISCTE - Instituto Universitário de Lisboa",
     "lat": 38.75,
     "lng": -9.15,
     "region": "Área Metropolitana de Lisboa",
@@ -970,5 +970,38 @@
     "pais": "Portugal",
     "alianza": "Unite!",
     "alianza_url": "https://www.unite-university.eu/"
+  },
+  {
+    "nombre": "Dún Laoghaire Institute of Art, Design and Technology",
+    "lat": 53.28006,
+    "lng": -6.15228,
+    "region": "Eastern and Midland",
+    "nuts": "IE06",
+    "pais": "Ireland",
+    "alianza": "FilmEU",
+    "alianza_url": "https://www.filmeu.eu/",
+    "programmes": []
+  },
+  {
+    "nombre": "Universidade Lusófona",
+    "lat": 38.7497,
+    "lng": -9.1519,
+    "region": "Área Metropolitana de Lisboa",
+    "nuts": "PT17",
+    "pais": "Portugal",
+    "alianza": "FilmEU",
+    "alianza_url": "https://www.filmeu.eu/",
+    "programmes": []
+  },
+  {
+    "nombre": "École des hautes études en santé publique",
+    "lat": 48.117234,
+    "lng": -1.700777,
+    "region": "Bretagne",
+    "nuts": "FRH0",
+    "pais": "France",
+    "alianza": "",
+    "alianza_url": "",
+    "programmes": []
   }
 ]
