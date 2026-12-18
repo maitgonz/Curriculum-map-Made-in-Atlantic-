@@ -35,45 +35,65 @@
       font-size: 20px;
     }
 
-    #controls {
-      padding: 12px 15px;
-      background: #f8fafc;
-      border-bottom: 1px solid #d1d5db;
-      font-size: 14px;
+    /* Filter containers */
 
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 14px;
-      align-items: center;
-    }
-
+    #controls,
     #cove-controls {
-      padding: 12px 15px;
-      background: #f8fafc;
-      border-bottom: 1px solid #d1d5db;
-      font-size: 14px;
-
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px 14px;
-      align-items: center;
+      flex-direction: column;
+      gap: 12px;
+      padding: 0;
+      font-size: 13px;
+      min-width: 0;
     }
+
+    /* Individual filters */
 
     .filter-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 5px;
+      min-width: 0;
+      white-space: normal;
     }
 
     .filter-group label {
       font-weight: 600;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #334155;
       margin: 0;
+      overflow-wrap: break-word;
     }
 
     .filter-group select {
-      padding: 6px 10px;
-      font-size: 14px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      padding: 7px 8px;
+      font-size: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      background: white;
+      text-overflow: ellipsis;
+    }
+
+    /* Filter sections */
+
+    .filter-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #64748b;
+      margin-top: 3px;
+    }
+
+    .filter-section-divider {
+      border-top: 1px solid #d1d5db;
+      margin: 5px 0;
     }
 
     html, body {
@@ -89,10 +109,103 @@
     flex-direction: column;
   }
 
-  #map {
+  /* Main map layout */
+
+  #map-layout {
+    display: flex;
     flex: 1;
-    width: 100%;
     min-height: 0;
+    min-width: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Left filters panel */
+
+  #filters-panel {
+    width: 245px;
+    flex: 0 0 245px;
+    min-width: 0;
+    box-sizing: border-box;
+    background: #f8fafc;
+    border-right: 1px solid #d1d5db;
+    padding: 15px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 1001;
+  }
+
+  #filters-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+
+  #filters-header h3 {
+    margin: 0;
+    font-size: 17px;
+    color: #1e293b;
+  }
+
+  /* Map area */
+
+  #map-wrapper {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    position: relative;
+  }
+
+  #map {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Open and close filters buttons */
+
+  .filter-toggle-button {
+    padding: 7px 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: white;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .filter-toggle-button:hover {
+    background: #e2e8f0;
+  }
+
+  #openFilters {
+    position: absolute;
+    top: 10px;
+    left: 55px;
+    z-index: 1000;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.15);
+  }
+
+  #filters-panel .reset-button {
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  /* Mobile layout */
+
+  @media (max-width: 600px) {
+
+    #filters-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 245px;
+      max-width: 85%;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.12);
+    }
+
   }
 
     #side-panel {
@@ -236,6 +349,215 @@
   color: #1e293b;
 }
 
+    /* ABOUT THIS MAP BUTTON */
+
+    .about-map-button {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      z-index: 1000;
+      padding: 8px 12px;
+      background: white;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.15);
+    }
+
+    .about-map-button:hover {
+      background: #e2e8f0;
+    }
+
+
+    /* ABOUT THIS MAP MODAL */
+
+    #aboutMapModal {
+      width: 580px;
+      max-width: calc(100vw - 32px);
+      max-height: 85vh;
+      padding: 0;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      background: white;
+      color: #334155;
+      box-sizing: border-box;
+      overflow-y: auto;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+
+    #aboutMapModal::backdrop {
+      background: rgba(15,23,42,0.35);
+    }
+
+
+    /* MODAL HEADER */
+
+    .about-modal-header {
+      position: sticky;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: white;
+      padding: 16px 22px;
+      border-bottom: 1px solid #e2e8f0;
+      z-index: 1;
+    }
+
+    .about-modal-header h2 {
+      margin: 0;
+      font-size: 20px;
+      color: #1e293b;
+    }
+
+    #closeAboutMap {
+      background: transparent;
+      border: none;
+      color: #64748b;
+      font-size: 26px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px 8px;
+      border-radius: 5px;
+    }
+
+    #closeAboutMap:hover {
+      background: #f1f5f9;
+      color: #1e293b;
+    }
+
+
+    /* MODAL CONTENT */
+
+    .about-modal-content {
+      padding: 22px;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .about-project-name {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: #64748b;
+      margin-bottom: 5px;
+    }
+
+    .about-modal-content h3 {
+      font-size: 15px;
+      color: #1e293b;
+      margin: 0 0 10px;
+    }
+
+    .about-modal-content p {
+      margin: 0 0 12px;
+    }
+
+    .about-modal-content hr {
+      border: none;
+      border-top: 1px solid #e2e8f0;
+      margin: 20px 0;
+    }
+
+    .about-instructions {
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .about-instructions li {
+      margin-bottom: 7px;
+    }
+
+
+    /* MAP LEGEND */
+
+    .map-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .legend-symbol {
+      width: 65px;
+      flex: 0 0 65px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid white;
+      box-sizing: border-box;
+    }
+
+    .legend-line {
+      display: inline-block;
+      width: 55px;
+    }
+
+    .solid-line {
+      border-top: 2px solid #2563eb;
+    }
+
+    .dashed-line {
+      border-top: 2px dashed #d97706;
+    }
+
+    .legend-cove {
+      background: #334155;
+      width: 15px;
+      height: 15px;
+    }
+
+    .legend-region {
+      display: inline-block;
+      width: 30px;
+      height: 18px;
+      border: 1px solid #60a5fa;
+      background: rgba(147,197,253,0.45);
+      border-radius: 3px;
+    }
+
+    .about-modal-content .about-note {
+      font-size: 12px;
+      font-style: italic;
+      color: #64748b;
+      margin-top: 15px;
+    }
+
+
+    /* MOBILE ADAPTATION */
+
+    @media (max-width: 600px) {
+
+      #aboutMapModal {
+        max-height: 90vh;
+      }
+
+      .about-modal-content {
+        padding: 16px;
+      }
+
+      .about-modal-header {
+        padding: 14px 16px;
+      }
+
+      .about-map-button {
+        font-size: 12px;
+        padding: 7px 9px;
+      }
+
+    }
+
   </style>
 <body>
   <h1>
@@ -253,81 +575,361 @@
   <button id="covesMode" class="mode-button">CoVEs</button>
     </div>
 
-  <div id="controls" class="university-controls">
+  <div id="map-layout">
 
-    <div class="filter-group">
-      <label for="alianzaSelect">European Universities Alliance:</label>
-      <select id="alianzaSelect">
-        <option value="todas">No restriction</option>
-        <option value="all-alliances">All alliances</option>
-      </select>
+    <aside id="filters-panel">
+
+      <div id="filters-header">
+        <h3>Filters</h3>
+
+        <button id="closeFilters"
+                class="filter-toggle-button"
+                aria-label="Close filters">
+          &laquo;
+        </button>
+      </div>
+
+      <!-- UNIVERSITY FILTERS -->
+
+      <div id="controls" class="university-controls">
+
+        <div class="filter-section-title">
+          Educational cooperation
+        </div>
+
+        <div class="filter-group">
+          <label for="alianzaSelect">
+            European Universities Alliance
+          </label>
+          <select id="alianzaSelect">
+            <option value="todas">No restriction</option>
+            <option value="all-alliances">All alliances</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="programaSelect">
+            EDL Masters &amp; Postgraduates
+          </label>
+          <select id="programaSelect">
+            <option value="todos">No restriction</option>
+            <option value="all-edl">All EDL programmes</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="erasmusMundusSelect">
+            Erasmus Mundus Masters
+          </label>
+          <select id="erasmusMundusSelect">
+            <option value="todos">No restriction</option>
+            <option value="all-erasmus">All Erasmus Mundus programmes</option>
+          </select>
+        </div>
+
+        <div class="filter-section-divider"></div>
+
+        <div class="filter-section-title">
+          Geographical area
+        </div>
+
+        <div class="filter-group">
+          <label for="regionSelect">Region</label>
+          <select id="regionSelect">
+            <option value="todas">All regions</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="paisSelect">Country</label>
+          <select id="paisSelect">
+            <option value="todos">All countries</option>
+          </select>
+        </div>
+
+        <button id="resetUniversityFilters"
+                class="reset-button">
+          ↻ Reset filters
+        </button>
+
+      </div>
+
+      <!-- COVE FILTERS -->
+
+      <div id="cove-controls" class="hidden">
+
+        <div class="filter-section-title">
+          Educational cooperation
+        </div>
+
+        <div class="filter-group">
+          <label for="coveSectorSelect">Sector</label>
+          <select id="coveSectorSelect">
+            <option value="todos">All sectors</option>
+          </select>
+        </div>
+
+        <div class="filter-section-divider"></div>
+
+        <div class="filter-section-title">
+          Geographical area
+        </div>
+
+        <div class="filter-group">
+          <label for="coveRegionSelect">Region</label>
+          <select id="coveRegionSelect">
+            <option value="todas">All regions</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="coveCountrySelect">Country</label>
+          <select id="coveCountrySelect">
+            <option value="todos">All countries</option>
+          </select>
+        </div>
+
+        <button id="resetCoveFilters"
+                class="reset-button">
+          ↻ Reset filters
+        </button>
+
+      </div>
+
+    </aside>
+
+    <div id="map-wrapper">
+
+      <button id="aboutMapButton"
+              class="about-map-button"
+              type="button"
+              aria-haspopup="dialog">
+        &#9432; About this map
+      </button>
+
+      <button id="openFilters"
+              class="filter-toggle-button hidden"
+              aria-label="Open filters">
+        &raquo; Filters
+      </button>
+
+      <div id="map"></div>
+
     </div>
-
-    <div class="filter-group">
-      <label for="programaSelect">EDL Masters &amp; Postgraduates:</label>
-      <select id="programaSelect">
-        <option value="todos">No restriction</option>
-        <option value="all-edl">All EDL programmes</option>
-      </select>
-    </div>
-
-    <div class="filter-group">
-      <label for="erasmusMundusSelect">Erasmus Mundus Masters:</label>
-      <select id="erasmusMundusSelect">
-        <option value="todos">No restriction</option>
-        <option value="all-erasmus">All Erasmus Mundus programmes</option>
-      </select>
-    </div>
-
-    <div class="filter-group">
-      <label for="regionSelect">Region:</label>
-      <select id="regionSelect">
-        <option value="todas">All regions</option>
-      </select>
-    </div>
-
-    <div class="filter-group">
-      <label for="paisSelect">Country:</label>
-      <select id="paisSelect">
-        <option value="todos">All countries</option>
-      </select>
-    </div>
-
-        <button id="resetUniversityFilters" class="reset-button">
-      ↻ Reset filters
-    </button>
 
   </div>
 
-  <div id="cove-controls" class="hidden">
-  <div class="filter-group">
-    <label for="coveSectorSelect">Sector:</label>
-    <select id="coveSectorSelect">
-      <option value="todos">All</option>
-    </select>
-  </div>
+  <!-- ABOUT THIS MAP -->
 
-  <div class="filter-group">
-    <label for="coveRegionSelect">Region:</label>
-    <select id="coveRegionSelect">
-      <option value="todas">All</option>
-    </select>
-  </div>
+  <dialog id="aboutMapModal"
+          aria-labelledby="aboutMapTitle">
 
-  <div class="filter-group">
-    <label for="coveCountrySelect">Country:</label>
-    <select id="coveCountrySelect">
-      <option value="todos">All</option>
-    </select>
-  </div>
+    <div class="about-modal-header">
 
-    <button id="resetCoveFilters" class="reset-button">
-    ↻ Reset filters
-  </button>
+      <h2 id="aboutMapTitle">About this map</h2>
 
-  </div>
+      <button id="closeAboutMap"
+              type="button"
+              aria-label="Close information">
+        &times;
+      </button>
 
-  <div id="map"></div>
+    </div>
+
+    <div class="about-modal-content">
+
+      <div class="about-project-name">
+        MADE IN ATLANTIC
+      </div>
+
+      <h3>EU Curricula and Specialisations Map</h3>
+
+      <p>
+        This interactive map provides an overview of educational
+        cooperation across the Atlantic regions of Spain, France,
+        Ireland and Portugal.
+      </p>
+
+      <hr>
+
+      <h3>How to use the map</h3>
+
+      <ul class="about-instructions">
+
+        <li>
+          Switch between <strong>Universities</strong> and
+          <strong>CoVEs</strong>.
+        </li>
+
+        <li>
+          Use the filters to explore institutions by educational
+          cooperation category, country or region.
+        </li>
+
+        <li>
+          Select <strong>No restriction</strong> to display
+          institutions regardless of their participation in a
+          particular initiative, or select
+          <strong>All programmes / alliances</strong>
+          to display only participating institutions.
+        </li>
+
+        <li>
+          Click on an institution or a connection to access
+          further information, participating partners and
+          relevant websites.
+        </li>
+
+        <li>
+          Use <strong>Reset filters</strong> to return
+          to the default view.
+        </li>
+
+        <li>
+          Open or close the filters panel to adjust
+          the available map space.
+        </li>
+
+      </ul>
+
+      <hr>
+
+      <h3>Map legend</h3>
+
+      <div class="map-legend-item">
+
+        <div class="legend-symbol">
+          <span class="legend-dot"
+                style="background:#2563eb;"></span>
+          <span class="legend-dot"
+                style="background:#16a34a;"></span>
+          <span class="legend-dot"
+                style="background:#9333ea;"></span>
+          <span class="legend-dot"
+                style="background:#d97706;"></span>
+        </div>
+
+        <span>
+          Universities — colour identifies their
+          European Universities Alliance.
+        </span>
+
+      </div>
+
+      <div class="map-legend-item">
+
+        <div class="legend-symbol">
+          <span class="legend-dot"
+                style="background:#9ca3af;"></span>
+        </div>
+
+        <span>
+          Universities without an identified alliance.
+        </span>
+
+      </div>
+
+      <div class="map-legend-item">
+
+        <div class="legend-symbol">
+          <span class="legend-line solid-line"></span>
+        </div>
+
+        <span>EDL Masters &amp; Postgraduates.</span>
+
+      </div>
+
+      <div class="map-legend-item">
+
+        <div class="legend-symbol">
+          <span class="legend-line dashed-line"></span>
+        </div>
+
+        <span>Erasmus Mundus Joint Masters.</span>
+
+      </div>
+
+      <div class="map-legend-item">
+
+        <div class="legend-symbol">
+
+          <svg width="65" height="32"
+               viewBox="0 0 65 32">
+
+            <path d="M3 16 Q32 -8 62 16"
+                  stroke="#9333ea"
+                  stroke-width="2"
+                  fill="none"/>
+
+            <path d="M3 16 L62 16"
+                  stroke="#16a34a"
+                  stroke-width="2"
+                  fill="none"/>
+
+            <path d="M3 16 Q32 40 62 16"
+                  stroke="#d97706"
+                  stroke-width="2"
+                  stroke-dasharray="7 5"
+                  fill="none"/>
+
+          </svg>
+
+        </div>
+
+        <span>Multiple shared programmes.</span>
+
+      </div>
+
+      <div class="map-legend-item">
+
+        <div class="legend-symbol">
+          <span class="legend-dot legend-cove"></span>
+        </div>
+
+        <span>Centres of Vocational Excellence (CoVEs).</span>
+
+      </div>
+
+      <div class="map-legend-item">
+
+        <div class="legend-symbol">
+          <span class="legend-region"></span>
+        </div>
+
+        <span>Atlantic regions covered by the map.</span>
+
+      </div>
+
+      <p class="about-note">
+        Each joint programme is represented by its own colour.
+      </p>
+
+      <hr>
+
+      <h3>Data coverage</h3>
+
+      <p>
+        This map is under continuous development and is not
+        intended to constitute an exhaustive inventory of
+        European educational cooperation.
+      </p>
+
+      <p>
+        Only institutions located within the selected Atlantic
+        regions are represented on the map. International
+        consortium partners may be included in the programme
+        details.
+      </p>
+
+      <p>
+        The absence of an institution or programme does not
+        necessarily indicate that it is not involved in
+        European educational cooperation.
+      </p>
+
+    </div>
+
+  </dialog>
 
   <aside id="side-panel" class="hidden">
   <div id="panel-header">
