@@ -5,18 +5,17 @@
     "region": "Bretagne",
     "lat": 48.11519,
     "lng": -1.71428,
-    "sector": "",
-    "website": ""
+    "sector": "Agri-food",
+    "website": "https://agrifood4future.com/"
   },
-
   {
     "name": "Aedil Dairy Ireland",
     "country": "Ireland",
     "region": "Southern",
     "lat": 51.892320,
     "lng": -8.492830,
-    "sector": "",
-    "website": ""
+    "sector": "Agri-food",
+    "website": "https://dairylearninghub.com/"
   },
   {
     "name": "Agrinext Ireland",
@@ -24,8 +23,8 @@
     "region": "Southern",
     "lat": 52.686025,
     "lng": -7.826176,
-    "sector": "",
-    "website": ""
+    "sector": "Agri-food",
+    "website": "https://www.agrinext-project.eu/"
   },
   {
     "name": "AI4VET4AI Ireland",
@@ -33,8 +32,8 @@
     "region": "Eastern and Midland",
     "lat": 53.330433,
     "lng": -6.279025,
-    "sector": "",
-    "website": ""
+    "sector": "Digital technologies",
+    "website": "https://www.ai4vet4ai.eu/transforming-vet-in-ireland-through-ai/"
   },
   {
     "name": "CEDCE Ireland",
@@ -42,8 +41,8 @@
     "region": "Northern and Western",
     "lat": 54.279163,
     "lng": -8.461323,
-    "sector": "",
-    "website": ""
+    "sector": "Digital technologies",
+    "website": "https://cedce.eu/ireland/"
   },
   {
     "name": "T-shore Ireland",
@@ -51,18 +50,17 @@
     "region": "Northern and Western",
     "lat": 54.951560,
     "lng": -7.720700,
-    "sector": "",
-    "website": ""
+    "sector": "Renewable energy",
+    "website": "https://t-shore.eu/"
   },
-
   {
     "name": "Agrifood4Future - Portugal",
     "country": "Portugal",
     "region": "Centro",
     "lat": 39.924474,
     "lng": -7.238823,
-    "sector": "",
-    "website": ""
+    "sector": "Agri-food",
+    "website": "https://agrifood4future.com/"
   },
   {
     "name": "AILEEN Portugal",
@@ -70,8 +68,8 @@
     "region": "Área Metropolitana de Lisboa",
     "lat": 38.743399,
     "lng": -9.304393,
-    "sector": "",
-    "website": ""
+    "sector": "Advanced manufacturing",
+    "website": "https://aileencove.eu/"
   },
   {
     "name": "GREENOVET - European VET Excellence Platform for Green Innovation (Portugal)",
@@ -79,8 +77,8 @@
     "region": "Centro",
     "lat": 39.750318,
     "lng": -8.812302,
-    "sector": "",
-    "website": ""
+    "sector": "Green transition",
+    "website": "https://www.greenovet.eu/"
   },
   {
     "name": "OVER-SEES",
@@ -88,8 +86,8 @@
     "region": "Área Metropolitana de Lisboa",
     "lat": 38.747848,
     "lng": -9.153432,
-    "sector": "",
-    "website": ""
+    "sector": "Green transition",
+    "website": "https://over-sees.eu/"
   },
   {
     "name": "SHOREWINNER",
@@ -97,18 +95,17 @@
     "region": "Norte",
     "lat": 41.178997,
     "lng": -8.608694,
-    "sector": "",
-    "website": ""
+    "sector": "Renewable energy",
+    "website": "https://shorewinner.eu/es/"
   },
-
   {
     "name": "LCAMP",
     "country": "Spain",
     "region": "Euskadi",
     "lat": 43.291389,
     "lng": -1.899444,
-    "sector": "",
-    "website": ""
+    "sector": "Advanced manufacturing",
+    "website": "https://lcamp.eu/"
   },
   {
     "name": "VLF4EU",
@@ -116,8 +113,8 @@
     "region": "Euskadi",
     "lat": 43.211483,
     "lng": -2.410533,
-    "sector": "",
-    "website": ""
+    "sector": "Advanced manufacturing",
+    "website": "https://vlf4eu-project.eu/"
   },
   {
     "name": "AILEEN Spain (Gijon)",
@@ -125,8 +122,8 @@
     "region": "Asturias",
     "lat": 43.525694,
     "lng": -5.623682,
-    "sector": "",
-    "website": ""
+    "sector": "Advanced manufacturing",
+    "website": "https://aileencove.eu/"
   },
   {
     "name": "ACCESSCOVE - Spain",
@@ -134,8 +131,8 @@
     "region": "Andalucía",
     "lat": 36.734000,
     "lng": -4.548000,
-    "sector": "",
-    "website": ""
+    "sector": "Accessibility and inclusion",
+    "website": "https://accesscove.org/"
   },
   {
     "name": "Centro Superior de Formación Europa Sur (CESUR)",
@@ -143,7 +140,7 @@
     "region": "Andalucía",
     "lat": 36.716330,
     "lng": -4.423300,
-    "sector": "",
-    "website": ""
+    "sector": "Multisectoral",
+    "website": "https://www.cesurformacion.com/erasmus-fp"
   }
 ]
