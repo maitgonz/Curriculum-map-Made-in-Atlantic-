@@ -79,6 +79,71 @@ resetCoveFilters.addEventListener('click', function () {
 
 });
 
+// About this map modal
+
+const aboutMapButton =
+  document.getElementById('aboutMapButton');
+
+const aboutMapModal =
+  document.getElementById('aboutMapModal');
+
+const closeAboutMap =
+  document.getElementById('closeAboutMap');
+
+aboutMapButton.addEventListener('click', function () {
+  aboutMapModal.showModal();
+});
+
+closeAboutMap.addEventListener('click', function () {
+  aboutMapModal.close();
+});
+
+// Close modal when clicking outside
+
+aboutMapModal.addEventListener('click', function (event) {
+
+  const rect = aboutMapModal.getBoundingClientRect();
+
+  const clickedOutside =
+    event.clientX < rect.left ||
+    event.clientX > rect.right ||
+    event.clientY < rect.top ||
+    event.clientY > rect.bottom;
+
+  if (clickedOutside) {
+    aboutMapModal.close();
+  }
+
+});
+
+// Open and close filters panel
+
+const filtersPanel = document.getElementById('filters-panel');
+const openFiltersButton = document.getElementById('openFilters');
+const closeFiltersButton = document.getElementById('closeFilters');
+
+closeFiltersButton.addEventListener('click', function () {
+
+  filtersPanel.classList.add('hidden');
+  openFiltersButton.classList.remove('hidden');
+
+  requestAnimationFrame(() => {
+    map.invalidateSize({ pan: false });
+  });
+
+});
+
+openFiltersButton.addEventListener('click', function () {
+
+  filtersPanel.classList.remove('hidden');
+  openFiltersButton.classList.add('hidden');
+
+  requestAnimationFrame(() => {
+    map.invalidateSize({ pan: false });
+  });
+
+});
+
 // References to mode selector
 const universitiesMode = document.getElementById('universitiesMode');
 const covesMode = document.getElementById('covesMode');
@@ -100,6 +165,8 @@ universitiesMode.addEventListener('click', function () {
 
   // Restaurar universidades y líneas según los filtros actuales
   aplicarFiltro();
+  closeSidePanel();
+  map.invalidateSize();
 });
 
 covesMode.addEventListener('click', function () {
@@ -122,6 +189,8 @@ covesMode.addEventListener('click', function () {
 
   // Mostrar CoVEs
   aplicarFiltroCoves();
+  closeSidePanel();
+  map.invalidateSize();
 });
 
 function closeSidePanel() {
@@ -199,6 +268,112 @@ function openSidePanel(data) {
   }
 
   panel.classList.remove("hidden");
+
+    // Panel lateral de CoVEs
+
+  if (data.type === "cove") {
+
+    const sectorColor = getCoveSectorColor(data.sector);
+
+    content.innerHTML = `
+
+      <h2 id="covePanelName"></h2>
+
+      <p class="panel-subtitle"
+         id="covePanelRegion"></p>
+
+      <p class="panel-subtitle"
+         id="covePanelCountry"></p>
+
+           <div style="
+        background: ${sectorColor}1A;
+        border-left: 4px solid ${sectorColor};
+        border-radius: 6px;
+        padding: 12px;
+        margin-top: 15px;
+        margin-bottom: 15px;
+      ">
+
+        <h4 style="
+          color: ${sectorColor};
+          margin: 0 0 8px;
+        ">
+          Sector
+        </h4>
+
+        <p id="covePanelSector"
+           style="font-weight: 600;">
+        </p>
+
+        <hr style="
+          border: none;
+          border-top: 1px solid ${sectorColor}40;
+          margin: 12px 0;
+        ">
+
+        <h4 style="
+          color: ${sectorColor};
+          margin: 0 0 8px;
+        ">
+          Website
+        </h4>
+
+        <p id="covePanelWebsite"></p>
+
+      </div>
+
+    `;
+
+    document.getElementById("covePanelName").textContent =
+      data.name || "Centre of Vocational Excellence";
+
+    document.getElementById("covePanelRegion").textContent =
+      data.region || "-";
+
+    document.getElementById("covePanelCountry").textContent =
+      data.country || "-";
+
+    document.getElementById("covePanelSector").textContent =
+      data.sector || "Not specified";
+
+    const websiteContainer =
+      document.getElementById("covePanelWebsite");
+
+    websiteContainer.textContent = "Not available";
+
+    if (data.website) {
+
+      try {
+
+        const websiteURL = new URL(data.website);
+
+        if (
+          websiteURL.protocol === "https:" ||
+          websiteURL.protocol === "http:"
+        ) {
+
+          const link = document.createElement("a");
+
+          link.href = websiteURL.href;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Project website";
+          link.style.color = sectorColor;
+          link.style.fontStyle = "italic";
+
+          websiteContainer.textContent = "";
+          websiteContainer.appendChild(link);
+
+        }
+
+      } catch (error) {
+        console.warn("Invalid CoVE website:", data.website);
+      }
+
+    }
+
+    return;
+  }
 
   if (data.type === "university") {
     const allianceCircle = data.allianceColor
@@ -711,8 +886,10 @@ function aplicarFiltro() {
 function aplicarFiltroCoves() {
   const paisSeleccionado = coveCountrySelect.value;
   const regionSeleccionada = coveRegionSelect.value;
+  const sectorSeleccionado = coveSectorSelect.value;
 
   marcadoresCoves.forEach(item => {
+
     const coincidePais =
       paisSeleccionado === "todos" ||
       item.country === paisSeleccionado;
@@ -721,13 +898,21 @@ function aplicarFiltroCoves() {
       regionSeleccionada === "todas" ||
       item.region === regionSeleccionada;
 
-    const mostrar = coincidePais && coincideRegion;
+    const coincideSector =
+      sectorSeleccionado === "todos" ||
+      item.sector === sectorSeleccionado;
+
+    const mostrar =
+      coincidePais &&
+      coincideRegion &&
+      coincideSector;
 
     if (mostrar) {
       item.marker.addTo(map);
     } else {
       map.removeLayer(item.marker);
     }
+
   });
 }
 
@@ -840,8 +1025,9 @@ function dibujarLineasProgramas(programas, esErasmus = false) {
             ],
             {
                 color: programa.color,
-                weight: 2,
-                opacity: 0.8,
+                  weight: 2,
+                  opacity: 0.8,
+                  dashArray: esErasmus ? "7 5" : null,
                 pane: 'paneLineas'
             });
 
@@ -1202,14 +1388,29 @@ Promise.all([
 
   });
 
+  // CoVE sector colours
+
+const coveSectorColors = {
+  "Agri-food": "#65a30d",
+  "Advanced manufacturing": "#475569",
+  "Digital technologies": "#2563eb",
+  "Renewable energy": "#0891b2",
+  "Green transition": "#059669",
+  "Accessibility and inclusion": "#9333ea",
+  "Multisectoral": "#9ca3af"
+};
+
+function getCoveSectorColor(sector) {
+  return coveSectorColors[sector] || "#94a3b8";
+}
+
   fetch('data/coves.json')
   .then(response => response.json())
   .then(coves => {
     coves.forEach(cove => {
   const punto = L.circleMarker([cove.lat, cove.lng], {
     radius: 8,
-    fillColor: "#334155",
-    color: "#ffffff",
+    fillColor: getCoveSectorColor(cove.sector),    color: "#ffffff",
     weight: 1.5,
     fillOpacity: 0.9
   });
@@ -1218,6 +1419,19 @@ Promise.all([
     <strong>${cove.name}</strong><br>
     ${cove.region}, ${cove.country}
   `);
+
+  // Abrir panel informativo del CoVE
+
+  punto.on('click', function () {
+    openSidePanel({
+      type: "cove",
+      name: cove.name,
+      country: cove.country,
+      region: cove.region,
+      sector: cove.sector || "",
+      website: cove.website || ""
+    });
+  });
 
   marcadoresCoves.push({
     marker: punto,
@@ -1252,6 +1466,7 @@ Promise.all([
         const option = document.createElement('option');
         option.value = sector;
         option.textContent = sector;
+        option.style.color = getCoveSectorColor(option.value);
         coveSectorSelect.appendChild(option);
       });
 
@@ -1276,7 +1491,11 @@ Promise.all([
     // Activar filtros CoVE
     coveCountrySelect.addEventListener('change', aplicarFiltroCoves);
     coveRegionSelect.addEventListener('change', aplicarFiltroCoves);
+    coveSectorSelect.addEventListener('change', aplicarFiltroCoves);
 
+    if (covesMode.classList.contains('active')) {
+      aplicarFiltroCoves();
+    }
   })
   .catch(error => {
     console.error('Error loading coves.json:', error);
